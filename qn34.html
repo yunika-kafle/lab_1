@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Analog Clock</title>
+    <style>
+        body { background: #3dc4ff; text-align: center; padding-top: 40px; }
+        .clock {
+            width: 250px;
+            height: 250px;
+            border: 10px solid white;
+            border-radius: 50%;
+            margin: auto;
+            position: relative;
+            background: white;
+        }
+        .hand {
+            position: absolute;
+            background: black;
+            transform-origin: bottom;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        #hour { width: 6px; height: 60px; top: 50px; }
+        #minute { width: 4px; height: 80px; top: 30px; }
+        #second { width: 2px; height: 100px; top: 10px; background: red; }
+    </style>
+</head>
+<body>
+
+<h2>Analog Clock</h2>
+
+<div class="clock">
+    <div id="hour" class="hand"></div>
+    <div id="minute" class="hand"></div>
+    <div id="second" class="hand"></div>
+</div>
+
+<script>
+    function runClock() {
+        let now = new Date();
+        let s = now.getSeconds() * 6;
+        let m = now.getMinutes() * 6;
+        let h = now.getHours() * 30 + now.getMinutes() / 2;
+
+        document.getElementById("second").style.transform = `rotate(${s}deg)`;
+        document.getElementById("minute").style.transform = `rotate(${m}deg)`;
+        document.getElementById("hour").style.transform = `rotate(${h}deg)`;
+    }
+
+    setInterval(runClock, 1000);
+</script>
+
+</body>
+</html>

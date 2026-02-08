@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paragraph Button Actions</title>
+<style>
+  p { font-size: 12pt; margin: 10px 0; }
+  button { margin: 5px; }
+</style>
+</head>
+<body>
+
+<p id="para1">This is paragraph 1.</p>
+<p id="para2">This is paragraph 2.</p>
+
+<button onclick="changeBackground('para1')">Change Background</button>
+<button onclick="hideParagraph('para1')">Hide Paragraph</button>
+<button onclick="showParagraph('para1')">Show Paragraph</button>
+<button onclick="increaseFont('para1')">Increase Font by 2pt</button>
+<button onclick="resetFont('para1')">Reset Font to 12pt</button>
+<button onclick="changeTextColor('para1')">Change Text Color</button>
+
+<script>
+function changeBackground(id) {
+    document.getElementById(id).style.backgroundColor = 'yellow';
+}
+
+function hideParagraph(id) {
+    document.getElementById(id).style.display = 'none';
+}
+
+function showParagraph(id) {
+    document.getElementById(id).style.display = 'block';
+}
+
+function increaseFont(id) {
+    let para = document.getElementById(id);
+    let style = window.getComputedStyle(para, null).getPropertyValue('font-size');
+    let currentSize = parseFloat(style);
+    para.style.fontSize = (currentSize + 2) + 'pt';
+}
+
+function resetFont(id) {
+    document.getElementById(id).style.fontSize = '12pt';
+}
+
+function changeTextColor(id) {
+    document.getElementById(id).style.color = 'red';
+}
+</script>
+
+</body>
+</html>

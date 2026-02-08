@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM Manipulation Example</title>
+</head>
+<body>
+    <!-- Four paragraph elements -->
+    <p id="para1">This is paragraph 1.</p>
+    <p id="para2">This is paragraph 2.</p>
+    <p id="para3">This is paragraph 3.</p>
+    <p id="para4">This is paragraph 4.</p>
+
+    <script>
+        // b. Get the first paragraph using document.querySelector()
+        const firstPara = document.querySelector('p');
+        console.log("First paragraph:", firstPara.textContent);
+
+        // c. Get each paragraph by ID
+        const p1 = document.getElementById('para1');
+        const p2 = document.getElementById('para2');
+        const p3 = document.getElementById('para3');
+        const p4 = document.getElementById('para4');
+
+        console.log("Paragraphs by ID:");
+        console.log(p1.textContent);
+        console.log(p2.textContent);
+        console.log(p3.textContent);
+        console.log(p4.textContent);
+
+        // d. Get all paragraphs using document.querySelectorAll()
+        const allParas = document.querySelectorAll('p');
+        console.log("All paragraphs:");
+        allParas.forEach((para, index) => {
+            console.log(`Paragraph ${index + 1}:`, para.textContent);
+        });
+    </script>
+</body>
+</html>

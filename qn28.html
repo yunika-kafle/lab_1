@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Challenge Status</title>
+<style>
+  .wrapper { text-align: center; margin: 20px; }
+  li { padding: 5px; list-style: none; margin: 3px 0; color: white; }
+</style>
+</head>
+<body>
+
+<div class="wrapper">
+  <h1 id="year">2020</h1>
+  <h2 id="dateTime"></h2>
+  <ul>
+    <li>Python Challenge Done</li>
+    <li>JavaScript Challenge Ongoing</li>
+    <li>React Challenge Coming</li>
+    <li>FullStack Challenge Coming</li>
+    <li>DataAnalysis Challenge Coming</li>
+    <li>ReactNative Challenge Coming</li>
+    <li>MachineLearning Challenge Coming</li>
+  </ul>
+</div>
+
+<script>
+// Function to generate random color
+function randomColor() {
+    return '#' + Math.floor(Math.random()*16777215).toString(16);
+}
+
+// Change year color every second
+setInterval(() => {
+    document.getElementById('year').style.color = randomColor();
+}, 1000);
+
+// Change dateTime background color every second
+setInterval(() => {
+    let now = new Date();
+    document.getElementById('dateTime').textContent = now.toLocaleString();
+    document.getElementById('dateTime').style.backgroundColor = randomColor();
+}, 1000);
+
+// Set challenge backgrounds based on status
+document.querySelectorAll('li').forEach(li => {
+    if (li.textContent.includes("Done")) li.style.backgroundColor = "green";
+    else if (li.textContent.includes("Ongoing")) li.style.backgroundColor = "yellow";
+    else if (li.textContent.includes("Coming")) li.style.backgroundColor = "red";
+});
+</script>
+
+</body>
+</html>

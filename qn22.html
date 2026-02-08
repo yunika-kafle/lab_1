@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Check Blank String</title>
+</head>
+<body>
+
+<h2>Check If String is Blank</h2>
+
+<input type="text" id="strInput">
+<button onclick="isBlank()">Check</button>
+
+<p id="blankResult"></p>
+
+<script>
+function isBlank() {
+    const str = document.getElementById("strInput").value;
+    const result = str.trim() === "";
+    document.getElementById("blankResult").innerHTML = result ? "String is blank" : "String is not blank";
+}
+</script>
+
+</body>
+</html>

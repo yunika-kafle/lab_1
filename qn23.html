@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Remove Characters from String</title>
+</head>
+<body>
+
+<h2>Remove Characters from a String</h2>
+
+<label>Enter String:</label>
+<input type="text" id="textInput"><br><br>
+<label>Number of Characters to Remove:</label>
+<input type="number" id="numChars"><br><br>
+<button onclick="removeChars()">Remove</button>
+
+<p id="removeResult"></p>
+
+<script>
+function removeChars() {
+    const str = document.getElementById("textInput").value;
+    const n = parseInt(document.getElementById("numChars").value);
+    const newStr = str.slice(n);
+    document.getElementById("removeResult").innerHTML = `Result: ${newStr}`;
+}
+</script>
+
+</body>
+</html>

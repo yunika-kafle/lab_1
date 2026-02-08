@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Alphabetical Order</title>
+</head>
+<body>
+
+    <h2>Sort Letters Alphabetically</h2>
+
+    <label>Enter a string:</label>
+    <input type="text" id="inputString">
+    <button onclick="sortString()">Sort</button>
+
+    <h3>Result:</h3>
+    <p id="result"></p>
+
+    <script>
+        // Function to return string in alphabetical order
+        function alphabeticalOrder(str) {
+            return str.split('').sort().join('');
+        }
+
+        function sortString() {
+            let text = document.getElementById("inputString").value;
+            let sortedText = alphabeticalOrder(text);
+            document.getElementById("result").innerHTML = sortedText;
+        }
+    </script>
+
+</body>
+</html>

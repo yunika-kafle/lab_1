@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Check if Input is an Array</title>
+</head>
+<body>
+
+<h2>Check if Input is an Array</h2>
+
+<label>Enter a value (comma-separated for multiple values):</label>
+<input type="text" id="inputValue"><br><br>
+<button onclick="checkIfArray()">Check</button>
+
+<h3>Result:</h3>
+<p id="arrayCheckResult"></p>
+
+<script>
+function checkIfArray() {
+    const input = document.getElementById("inputValue").value;
+    let value;
+
+    // Split input by comma and trim spaces
+    if (input.includes(',')) {
+        value = input.split(',').map(item => item.trim());
+    } else {
+        value = input;
+    }
+
+    const isArray = Array.isArray(value);
+
+    document.getElementById("arrayCheckResult").innerHTML = `Is the input an array? ${isArray}`;
+}
+</script>
+
+</body>
+</html>

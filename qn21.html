@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Weekend Dates</title>
+</head>
+<body>
+
+<h2>Get Weekend Dates of a Given Week</h2>
+
+<label>Enter any date:</label>
+<input type="date" id="anyDate"><br><br>
+<button onclick="getWeekend()">Get Weekend</button>
+
+<p id="weekendResult"></p>
+
+<script>
+function getWeekend() {
+    const date = new Date(document.getElementById("anyDate").value);
+    const day = date.getDay(); // 0=Sun, 6=Sat
+
+    const saturday = new Date(date);
+    saturday.setDate(date.getDate() + (6 - day));
+    const sunday = new Date(date);
+    sunday.setDate(date.getDate() + (7 - day));
+
+    document.getElementById("weekendResult").innerHTML =
+        `Saturday: ${saturday.toDateString()}<br>Sunday: ${sunday.toDateString()}`;
+}
+</script>
+
+</body>
+</html>

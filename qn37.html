@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Clone & Remove Row</title>
+    <style>
+        table {
+            width: 70%;
+            margin: 20px auto;
+            border-collapse: collapse;
+        }
+        td, th {
+            border: 1px solid #444;
+            padding: 10px;
+            text-align: center;
+        }
+        .deleteBtn {
+            cursor: pointer;
+            color: red;
+            font-size: 20px;
+        }
+        #addRowBtn {
+            display: block;
+            margin: 20px auto;
+            padding: 10px 20px;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+
+<h2 style="text-align:center;">Clone & Remove Table Row</h2>
+
+<table id="myTable">
+    <tr>
+        <th>Product</th>
+        <th>Price</th>
+        <th>Action</th>
+    </tr>
+
+    <tr class="row">
+        <td><input type="text" placeholder="Product"></td>
+        <td><input type="text" placeholder="Price"></td>
+        <td><span class="deleteBtn">🗑</span></td>
+    </tr>
+</table>
+
+<button id="addRowBtn">Add New Row</button>
+
+<script>
+    const table = document.getElementById("myTable");
+    const addBtn = document.getElementById("addRowBtn");
+
+    // Add new row
+    addBtn.addEventListener("click", () => {
+        let lastRow = document.querySelector(".row:last-child");
+        let clone = lastRow.cloneNode(true);
+
+        // Clear input values
+        clone.querySelectorAll("input").forEach(input => input.value = "");
+
+        table.appendChild(clone); 
+    });
+
+    // Remove row when clicking delete button
+    table.addEventListener("click", function (e) {
+        if (e.target.classList.contains("deleteBtn")) {
+            let totalRows = document.querySelectorAll(".row").length;
+
+            // prevent table from becoming empty
+            if (totalRows > 1) {
+                e.target.closest("tr").remove();
+            }
+        }
+    });
+</script>
+
+</body>
+</html>

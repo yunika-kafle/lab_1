@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Current Date Formats</title>
+</head>
+<body>
+
+<h2>Current Date in Different Formats</h2>
+<button onclick="showCurrentDate()">Show Date</button>
+
+<p id="dateResult"></p>
+
+<script>
+function showCurrentDate() {
+    const today = new Date();
+    const day = String(today.getDate()).padStart(2, '0');
+    const month = String(today.getMonth() + 1).padStart(2, '0');
+    const year = today.getFullYear();
+
+    const formats = [
+        month + '-' + day + '-' + year,
+        month + '/' + day + '/' + year,
+        day + '-' + month + '-' + year,
+        day + '/' + month + '/' + year,
+        year + ' ' + today.toLocaleString('default', { month: 'long' }) + ' ' + day + ', ' + today.toLocaleString('default', { weekday: 'long' })
+    ];
+
+    document.getElementById("dateResult").innerHTML = formats.join('<br>');
+}
+</script>
+
+</body>
+</html>

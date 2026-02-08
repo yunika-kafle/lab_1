@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Join Array Elements</title>
+</head>
+<body>
+
+<h2>Join Array Elements into a String</h2>
+
+<button onclick="joinArray()">Join Array</button>
+
+<p id="joinResult"></p>
+
+<script>
+function joinArray() {
+    const arr = ["apple", "mango", "banana", "orange"];
+    const joined = arr.join(", "); // Join elements with comma
+    document.getElementById("joinResult").innerHTML = joined;
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cookie Manager</title>
+    <style>
+        table, th, td {
+            border: 1px solid black; 
+            border-collapse: collapse;
+            padding: 6px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Cookie Manager</h2>
+
+<h3>Add Cookie</h3>
+Key: <input type="text" id="key"><br><br>
+Value: <input type="text" id="value"><br><br>
+<button onclick="addCookie()">Add Cookie</button>
+
+<hr>
+
+<h3>Read Cookie</h3>
+Enter Key: <input type="text" id="readKey">
+<button onclick="readCookie()">Read</button>
+<p id="readResult"></p>
+
+<hr>
+
+<h3>Delete Cookie</h3>
+Enter Key: <input type="text" id="delKey">
+<button onclick="deleteCookie()">Delete Cookie</button>
+
+<hr>
+
+<button onclick="deleteAllCookies()">Delete All Cookies</button>
+<button onclick="showAllCookies()">Show All Cookies</button>
+
+<h3>All Cookies</h3>
+<table id="cookieTable">
+    <tr><th>Key</th><th>Value</th></tr>
+</table>
+
+<script>
+// Add cookie
+function addCookie() {
+    let key = document.getElementById("key").value;
+    let value = document.getElementById("value").value;
+
+    document.cookie = `${key}=${value}; path=/`;
+    alert("Cookie added!");
+}
+
+// Read cookie
+function readCookie() {
+    let key = document.getElementById("readKey").value;
+    let cookieArr = document.cookie.split("; ");
+
+    for (let c of cookieArr) {
+        let [k, v] = c.split("=");
+        if (k === key) {
+            document.getElementById("readResult").innerText = "Value: " + v;
+            return;
+        }
+    }
+    document.getElementById("readResult").innerText = "Cookie not found!";
+}
+
+// Show all cookies
+function showAllCookies() {
+    let table = document.getElementById("cookieTable");
+    table.innerHTML = "<tr><th>Key</th><th>Value</th></tr>";
+
+    let cookieArr = document.cookie.split("; ");
+    cookieArr.forEach(c => {
+        let [k, v] = c.split("=");
+        let row = table.insertRow();
+        row.insertCell(0).innerText = k;
+        row.insertCell(1).innerText = v;
+    });
+}
+
+// Delete cookie by key
+function deleteCookie() {
+    let key = document.getElementById("delKey").value;
+    document.cookie = `${key}=; expires=Thu, 01 Jan 1970; path=/`;
+    alert("Cookie deleted!");
+}
+
+// Delete all cookies
+function deleteAllCookies() {
+    let cookieArr = document.cookie.split("; ");
+
+    cookieArr.forEach(c => {
+        let key = c.split("=")[0];
+        document.cookie = `${key}=; expires=Thu, 01 Jan 1970; path=/`;
+    });
+
+    alert("All cookies deleted!");
+}
+</script>
+
+</body>
+</html>

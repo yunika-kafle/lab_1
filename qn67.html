@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercise 27: DOM Manipulation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 25px;
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            border-radius: 10px;
+        }
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        .exercise-content {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .section {
+            margin: 30px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+        .section-title {
+            color: #2575fc;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e9ecef;
+        }
+        .paragraphs-container {
+            margin: 20px 0;
+        }
+        .demo-paragraph {
+            padding: 15px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background: white;
+            transition: all 0.3s ease;
+        }
+        .controls {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+        .btn {
+            background: #2575fc;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+        .btn:hover {
+            background: #1a64e0;
+        }
+        .result {
+            margin-top: 15px;
+            padding: 15px;
+            background: white;
+            border-radius: 5px;
+            border-left: 4px solid #28a745;
+        }
+        .code-block {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+        }
+        .color-green {
+            color: #28a745 !important;
+        }
+        .color-red {
+            color: #dc3545 !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Exercise 27: DOM Manipulation</h1>
+            <p class="subtitle">Complete DOM manipulation tasks with JavaScript</p>
+        </header>
+        
+        <div class="exercise-content">
+            <!-- Paragraphs Container -->
+            <div class="section">
+                <h3 class="section-title">Paragraph Elements</h3>
+                <div class="paragraphs-container" id="paragraphsContainer">
+                    <p id="para1" class="demo-paragraph">First paragraph element</p>
+                    <p id="para2" class="demo-paragraph">Second paragraph element</p>
+                    <p id="para3" class="demo-paragraph">Third paragraph element</p>
+                    <p id="para4" class="demo-paragraph">Fourth paragraph element</p>
+                </div>
+            </div>
+            
+            <!-- Controls Section -->
+            <div class="section">
+                <h3 class="section-title">DOM Manipulation Tasks</h3>
+                <div class="controls">
+                    <button class="btn" onclick="taskA()">a. Get First Paragraph</button>
+                    <button class="btn" onclick="taskB()">b. Get Paragraph by ID</button>
+                    <button class="btn" onclick="taskC()">c. Get All Paragraphs</button>
+                    <button class="btn" onclick="taskD()">d. Loop & Get Text</button>
+                    <button class="btn" onclick="taskE()">e. Set Text Content</button>
+                    <button class="btn" onclick="taskF()">f. Set ID & Class</button>
+                    <button class="btn" onclick="taskG()">g. Change Styles</button>
+                    <button class="btn" onclick="taskH()">h. Color Paragraphs</button>
+                    <button class="btn" onclick="taskI()">i. Set Content, ID, Class</button>
+                </div>
+                <div id="result27" class="result">Click buttons to see results</div>
+            </div>
+            
+            <!-- Code Examples -->
+            <div class="section">
+                <h3 class="section-title">JavaScript Code Implementation</h3>
+                <div class="code-block">
+
+
+    <script>
+        const result27 = document.getElementById('result27');
+        
+        // Task a: Get first paragraph using querySelector(tagname)
+        function taskA() {
+            const firstPara = document.querySelector('p');
+            result27.innerHTML = `<strong>First paragraph:</strong> "${firstPara.textContent}"`;
+        }
+
+        // Task b: Get each paragraph by ID
+        function taskB() {
+            const para1 = document.querySelector('#para1');
+            const para2 = document.querySelector('#para2');
+            const para3 = document.querySelector('#para3');
+            const para4 = document.querySelector('#para4');
+            result27.innerHTML = `<strong>Got all paragraphs by ID:</strong><br>
+                                1. ${para1.textContent}<br>
+                                2. ${para2.textContent}<br>
+                                3. ${para3.textContent}<br>
+                                4. ${para4.textContent}`;
+        }
+
+        // Task c: Get all paragraphs as NodeList
+        function taskC() {
+            const allParas = document.querySelectorAll('p');
+            result27.innerHTML = `<strong>Got ${allParas.length} paragraphs as NodeList</strong>`;
+        }
+
+        // Task d: Loop through NodeList and get text content
+        function taskD() {
+            const allParas = document.querySelectorAll('p');
+            let text = '<strong>All Paragraph Text Content:</strong><br>';
+            allParas.forEach((para, index) => {
+                text += `${index + 1}: "${para.textContent}"<br>`;
+            });
+            result27.innerHTML = text;
+        }
+
+        // Task e: Set text content to fourth paragraph
+        function taskE() {
+            const para4 = document.querySelector('#para4');
+            para4.textContent = 'Fourth Paragraph - Modified Text';
+            result27.innerHTML = '<strong>Set new text content to fourth paragraph</strong>';
+        }
+
+        // Task f: Set id and class attributes
+        function taskF() {
+            const paras = document.querySelectorAll('p');
+            paras.forEach((para, index) => {
+                para.setAttribute('data-index', index + 1);
+                para.classList.add('paragraph-item');
+                para.classList.add(`item-${index + 1}`);
+            });
+            result27.innerHTML = '<strong>Added attributes:</strong><br>' +
+                                '- data-index attribute to all paragraphs<br>' +
+                                '- "paragraph-item" class to all paragraphs<br>' +
+                                '- Individual item-* classes';
+        }
+
+        // Task g: Change styles
+        function taskG() {
+            const paras = document.querySelectorAll('p');
+            paras.forEach(para => {
+                para.style.backgroundColor = '#e9f7fe';
+                para.style.border = '2px solid #2575fc';
+                para.style.fontSize = '16px';
+                para.style.fontFamily = 'Arial, sans-serif';
+                para.style.padding = '15px';
+                para.style.margin = '10px 0';
+                para.style.borderRadius = '8px';
+                para.style.color = '#333';
+            });
+            result27.innerHTML = '<strong>Applied new styles to all paragraphs:</strong><br>' +
+                                '- Background color<br>' +
+                                '- Border<br>' +
+                                '- Font size and family<br>' +
+                                '- Padding and margin<br>' +
+                                '- Border radius';
+        }
+
+        // Task h: Color first & third green, second & fourth red
+        function taskH() {
+            const paras = document.querySelectorAll('p');
+            paras.forEach((para, index) => {
+                // Reset styles first
+                para.classList.remove('color-green', 'color-red');
+                
+                if (index === 0 || index === 2) {
+                    para.classList.add('color-green');
+                    para.style.color = '#28a745';
+                } else if (index === 1 || index === 3) {
+                    para.classList.add('color-red');
+                    para.style.color = '#dc3545';
+                }
+            });
+            result27.innerHTML = '<strong>Applied color coding:</strong><br>' +
+                                '- First & Third paragraphs: <span style="color:#28a745">Green</span><br>' +
+                                '- Second & Fourth paragraphs: <span style="color:#dc3545">Red</span>';
+        }
+
+        // Task i: Set text content, id and class to each paragraph
+        function taskI() {
+            const paras = document.querySelectorAll('p');
+            const newContent = [
+                'Updated First Paragraph',
+                'Updated Second Paragraph', 
+                'Updated Third Paragraph',
+                'Updated Fourth Paragraph'
+            ];
+            
+            paras.forEach((para, index) => {
+                // Reset styles
+                para.style.cssText = '';
+                para.className = 'demo-paragraph';
+                
+                // Apply new properties
+                para.textContent = newContent[index];
+                para.id = `updated-para-${index + 1}`;
+                para.className = `demo-paragraph custom-para para-${index + 1}`;
+                
+                // Add some basic styling
+                para.style.padding = '15px';
+                para.style.margin = '10px 0';
+                para.style.border = '1px solid #ddd';
+                para.style.borderRadius = '5px';
+            });
+            
+            result27.innerHTML = '<strong>Updated all paragraphs:</strong><br>' +
+                                '- New text content<br>' +
+                                '- New IDs (updated-para-*)<br>' +
+                                '- New classes (custom-para, para-*)';
+        }
+    </script>
+</body>
+</html>

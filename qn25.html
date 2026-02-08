@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Person Account</title>
+</head>
+<body>
+
+<h2>Person Account</h2>
+<button onclick="personAccountExample()">Show Person Account</button>
+
+<p id="accountResult"></p>
+
+<script>
+const personAccount = {
+    firstName: "John",
+    lastName: "Doe",
+    incomes: [5000, 2000],
+    expenses: [1500, 500],
+    totalIncome: function() {
+        return this.incomes.reduce((a, b) => a + b, 0);
+    },
+    totalExpense: function() {
+        return this.expenses.reduce((a, b) => a + b, 0);
+    },
+    accountInfo: function() {
+        return `Account of ${this.firstName} ${this.lastName}. Total Income: ${this.totalIncome()}, Total Expense: ${this.totalExpense()}, Balance: ${this.accountBalance()}`;
+    },
+    addIncome: function(amount) {
+        this.incomes.push(amount);
+    },
+    addExpense: function(amount) {
+        this.expenses.push(amount);
+    },
+    accountBalance: function() {
+        return this.totalIncome() - this.totalExpense();
+    }
+};
+
+function personAccountExample() {
+    personAccount.addIncome(3000);
+    personAccount.addExpense(800);
+    document.getElementById("accountResult").innerHTML = personAccount.accountInfo();
+}
+</script>
+
+</body>
+</html>

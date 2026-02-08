@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Number Generator</title>
+<style>
+  .number { width: 40px; height: 40px; margin: 2px; display: inline-flex; justify-content: center; align-items: center; color: white; font-weight: bold; }
+</style>
+</head>
+<body>
+
+<input type="number" id="userNumber" placeholder="Enter a number">
+<button onclick="generateNumbers()">Generate</button>
+<div id="numberOutput"></div>
+
+<script>
+function isPrime(n) {
+    if(n < 2) return false;
+    for(let i=2; i<=Math.sqrt(n); i++){
+        if(n%i===0) return false;
+    }
+    return true;
+}
+
+function generateNumbers(){
+    let output = document.getElementById("numberOutput");
+    output.innerHTML = "";
+    let n = parseInt(document.getElementById("userNumber").value);
+    for(let i=1; i<=n; i++){
+        let div = document.createElement("div");
+        div.className = "number";
+        div.textContent = i;
+
+        if(isPrime(i)) div.style.backgroundColor = "red";
+        else if(i % 2 === 0) div.style.backgroundColor = "green";
+        else div.style.backgroundColor = "yellow";
+
+        output.appendChild(div);
+    }
+}
+</script>
+
+</body>
+</html>

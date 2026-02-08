@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interactive Counter</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin-top: 50px;
+    }
+
+    .counter-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 20px;
+        margin-bottom: 20px;
+    }
+
+    .counter-box {
+        width: 60px;
+        height: 60px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 24px;
+        font-weight: bold;
+        border-radius: 10px;
+        cursor: pointer;
+        user-select: none;
+    }
+
+    .increment, .decrement {
+        background-color: #28a745; /* green */
+        color: white;
+    }
+
+    .result {
+        width: 100px;
+        height: 60px;
+        background-color: #ffcccb; /* light pink */
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 28px;
+        font-weight: bold;
+        border-radius: 10px;
+    }
+
+    #resetBtn {
+        padding: 10px 20px;
+        font-size: 16px;
+        border: none;
+        border-radius: 5px;
+        background-color: #28a745; /* green */
+        color: white;
+        cursor: pointer;
+    }
+
+    #resetBtn:hover {
+        background-color: #218838;
+    }
+</style>
+</head>
+<body>
+
+<h2>Interactive Counter</h2>
+
+<div class="counter-container">
+    <div class="counter-box decrement">-</div>
+    <div class="counter-box result" id="counterResult">0</div>
+    <div class="counter-box increment">+</div>
+</div>
+
+<button id="resetBtn">Reset</button>
+
+<script>
+    let counter = 0;
+    const resultBox = document.getElementById("counterResult");
+    const incrementBtn = document.querySelector(".increment");
+    const decrementBtn = document.querySelector(".decrement");
+    const resetBtn = document.getElementById("resetBtn");
+
+    incrementBtn.addEventListener("click", () => {
+        counter++;
+        resultBox.textContent = counter;
+    });
+
+    decrementBtn.addEventListener("click", () => {
+        counter--;
+        resultBox.textContent = counter;
+    });
+
+    resetBtn.addEventListener("click", () => {
+        counter = 0;
+        resultBox.textContent = counter;
+    });
+</script>
+
+</body>
+</html>

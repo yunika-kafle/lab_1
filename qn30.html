@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Countries Table</title>
+<style>
+  table { border-collapse: collapse; width: 100%; margin: 20px 0; }
+  td { border: 1px solid black; padding: 8px; text-align: center; }
+</style>
+</head>
+<body>
+
+<table id="countriesTable"></table>
+
+<script>
+const countries = [
+"Afghanistan","Albania","Algeria","Andorra","Angola","Antigua & Barbuda","Argentina",
+"Armenia","Australia","Austria","Azerbaijan","Bahamas","Bahrain","Bangladesh","Barbados",
+"Belarus","Belgium","Belize","Benin","Bhutan","Bolivia","Bosnia & Herzegovina","Botswana",
+"Brazil","Brunei","Bulgaria","Burkina Faso","Burundi","Cabo Verde","Cambodia","Cameroon",
+"Canada","Central African Republic","Chad","Chile","China","Colombia","Comoros","Congo",
+"Costa Rica","Croatia","Cuba","Cyprus","Czech Republic","Denmark","Djibouti","Dominica",
+"Dominican Republic","Ecuador"
+];
+
+let table = document.getElementById("countriesTable");
+let row;
+countries.forEach((country, index) => {
+    if(index % 6 === 0) row = table.insertRow();
+    let cell = row.insertCell();
+    cell.textContent = country;
+});
+</script>
+
+</body>
+</html>

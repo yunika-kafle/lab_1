@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dog Object</title>
+</head>
+<body>
+
+<h2>Dog Object Example</h2>
+<button onclick="dogExample()">Show Dog Object</button>
+
+<p id="dogResult"></p>
+
+<script>
+function dogExample() {
+    let dog = {}; // a. Create empty object
+    console.log(dog); // b. Print empty object
+
+    // c. Add properties
+    dog.name = "Buddy";
+    dog.legs = 4;
+    dog.color = "Brown";
+    dog.age = 3;
+    dog.bark = function() { return "woof woof"; };
+
+    // d. Display all properties
+    let output = `Dog properties:<br>`;
+    for (let key in dog) {
+        if (typeof dog[key] === "function") {
+            output += `${key}: ${dog[key]()}<br>`;
+        } else {
+            output += `${key}: ${dog[key]}<br>`;
+        }
+    }
+
+    // e. Add new properties
+    dog.breed = "Labrador";
+    dog.getDogInfo = function() {
+        return `${this.name} is a ${this.breed}, ${this.color} color, ${this.age} years old.`;
+    }
+
+    output += `<br>Dog Info: ${dog.getDogInfo()}`;
+
+    document.getElementById("dogResult").innerHTML = output;
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Largest of Five Numbers</title>
+</head>
+<body>
+
+<h2>Find the Largest of Five Numbers</h2>
+<button onclick="findLargest()">Check Largest Number</button>
+
+<script>
+function findLargest() {
+    // Taking input using prompt()
+    let n1 = parseFloat(prompt("Enter first number:"));
+    let n2 = parseFloat(prompt("Enter second number:"));
+    let n3 = parseFloat(prompt("Enter third number:"));
+    let n4 = parseFloat(prompt("Enter fourth number:"));
+    let n5 = parseFloat(prompt("Enter fifth number:"));
+
+    // Assuming first number is largest
+    let largest = n1;
+
+    // Conditional checks
+    if (n2 > largest) {
+        largest = n2;
+    }
+    if (n3 > largest) {
+        largest = n3;
+    }
+    if (n4 > largest) {
+        largest = n4;
+    }
+    if (n5 > largest) {
+        largest = n5;
+    }
+
+    // Display result
+    alert("The largest number is: " + largest);
+}
+</script>
+
+</body>
+</html>

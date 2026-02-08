@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Largest of Five Numbers</title>
+</head>
+<body>
+
+<script>
+let nums = [];
+for (let i = 1; i <= 5; i++) {
+    let input = prompt(`Enter number ${i}:`);
+    nums.push(parseFloat(input));
+}
+
+let largest = Math.max(...nums);
+alert(`The largest number is ${largest}`);
+</script>
+
+</body>
+</html>

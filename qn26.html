@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Most Frequent Words</title>
+</head>
+<body>
+
+<h2>Find 10 Most Frequent Words</h2>
+
+<textarea id="userInput" rows="5" cols="50" placeholder="Enter your text here"></textarea><br><br>
+<button onclick="tenMostFrequentWords()">Get Top 10 Words</button>
+
+<p id="wordResult"></p>
+
+<script>
+function tenMostFrequentWords() {
+    const text = document.getElementById("userInput").value.toLowerCase();
+    const words = text.match(/\b\w+\b/g); // Extract words
+    const freqMap = {};
+
+    if (!words) {
+        document.getElementById("wordResult").innerHTML = "No words found.";
+        return;
+    }
+
+    words.forEach(word => {
+        freqMap[word] = (freqMap[word] || 0) + 1;
+    });
+
+    const sortedWords = Object.entries(freqMap)
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 10);
+
+    let output = "Top 10 words:<br>";
+    sortedWords.forEach(([word, count], index) => {
+        output += `${index + 1}. ${word} (${count} times)<br>`;
+    });
+
+    document.getElementById("wordResult").innerHTML = output;
+}
+</script>
+
+</body>
+</html>

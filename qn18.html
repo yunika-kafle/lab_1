@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Date Difference</title>
+</head>
+<body>
+
+<h2>Difference Between Two Dates (Days)</h2>
+
+<label>Start Date:</label>
+<input type="date" id="date1"><br><br>
+<label>End Date:</label>
+<input type="date" id="date2"><br><br>
+<button onclick="dateDifference()">Calculate Difference</button>
+
+<p id="diffResult"></p>
+
+<script>
+function dateDifference() {
+    const d1 = new Date(document.getElementById("date1").value);
+    const d2 = new Date(document.getElementById("date2").value);
+
+    const diffTime = Math.abs(d2 - d1);
+    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+
+    document.getElementById("diffResult").innerHTML = `Difference: ${diffDays} days`;
+}
+</script>
+
+</body>
+</html>
